@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seller Financing Calculator: Monthly Payments vs. a Cash Sale | 365 Property Buyers</title>
+    <meta name="description" content="Own your house free and clear? See what selling it with owner financing could pay you each month, how much interest you'd earn over the years, and how that compares to a one-time cash sale.">
+    <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="canonical" href="https://www.365propertybuyers.com/seller-financing-calculator.html">
+    <meta property="og:title" content="Seller Financing Calculator | 365 Property Buyers">
+    <meta property="og:description" content="See your monthly income and total interest from selling with owner financing, side by side with a cash sale.">
+    <meta property="og:url" content="https://www.365propertybuyers.com/seller-financing-calculator.html">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://www.365propertybuyers.com/images/logo.png">
+    <style>
+        .calc-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;margin-top:40px;align-items:start}
+        .calc-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:32px}
+        .calc-card h2{font-family:'Instrument Serif',serif;font-weight:400;font-size:1.6rem;color:var(--dark);margin-bottom:6px}
+        .calc-card .hint{font-size:0.85rem;color:var(--text-mid);margin-bottom:20px}
+        .calc-field{margin-bottom:18px}
+        .calc-field label{display:block;font-size:0.8rem;font-weight:700;color:var(--text);margin-bottom:4px}
+        .calc-field small{display:block;font-size:0.78rem;color:var(--text-mid);margin-bottom:6px}
+        .calc-field input{width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:6px;font-size:1rem;font-family:inherit;background:var(--cream)}
+        .calc-field input:focus{outline:none;border-color:var(--navy-600);background:#fff}
+        .money{position:relative}
+        .money input{padding-left:28px}
+        .money::before{content:'$';position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--text-mid)}
+        .compare{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
+        .opt{border-radius:var(--radius-lg);padding:22px;border:1px solid var(--border)}
+        .opt.terms{background:#0f2440;color:#fff;border-color:#0f2440}
+        .opt h3{font-size:0.78rem;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px;opacity:.85}
+        .opt .big{font-family:'Instrument Serif',serif;font-size:2.3rem;line-height:1.1}
+        .opt .sub{font-size:0.85rem;margin-top:6px;opacity:.85}
+        .rows{margin-top:22px;border-top:1px solid var(--border)}
+        .rows div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--border);font-size:0.95rem;color:var(--text)}
+        .rows div strong{color:var(--dark);white-space:nowrap}
+        .verdict{margin-top:20px;padding:16px 18px;border-radius:8px;background:#fdf1f2;color:var(--dark);font-size:0.98rem;line-height:1.6}
+        .fine{font-size:0.78rem;color:var(--text-mid);margin-top:16px;line-height:1.6}
+        .prose{max-width:820px}
+        .prose p,.prose li{color:var(--text-mid);line-height:1.75;margin-bottom:12px}
+        .prose ul{margin:0 0 16px 22px}
+        .prose h3{color:var(--dark);margin:24px 0 8px;font-size:1.1rem}
+        @media (max-width:860px){.calc-wrap{grid-template-columns:1fr}.compare{grid-template-columns:1fr}}
+    </style>
+    <script defer src="/analytics.js"></script>
+</head>
+<body>
+<div class="topbar">
+    <strong>Questions about selling on terms?</strong> Call or text: <a href="tel:5013651499">(501) 365-1499</a>
+</div>
+<nav class="navbar">
+    <div class="container nav-inner">
+        <a href="/" class="logo">
+            <img src="/images/logo.png" alt="365 Property Buyers" class="logo-img">
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="/">Home</a></li>
+<li><a href="/texas/">Texas</a></li>
+<li><a href="/about.html">About Us</a></li>
+<li><a href="/reviews.html">Reviews</a></li>
+<li><a href="tel:5013651499" class="nav-cta">📞 (501) 365-1499</a></li>
+        </ul>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+            <i></i><i></i><i></i>
+        </button>
+    </div>
+</nav>
+
+<section class="section">
+    <div class="container">
+        <p class="section-eyebrow">Seller Financing Calculator</p>
+        <h1 class="section-title">Cash today, or a check every month?</h1>
+        <p class="section-sub">If your house is paid off (or close to it), you don't have to take one lump sum. You can let the buyer pay you over time, like you're the bank, and earn interest along the way. Put in your own numbers below to see both choices side by side.</p>
+
+        <div class="calc-wrap">
+            <form class="calc-card" id="calc" onsubmit="return false">
+                <h2>Your numbers</h2>
+                <p class="hint">These are starting examples. Change any box and the results update right away.</p>
+                <div class="calc-field">
+                    <label for="cash">Cash offer for the house</label>
+                    <small>What you'd get in one check if you sold for cash.</small>
+                    <div class="money"><input id="cash" type="text" inputmode="numeric" value="120,000"></div>
+                </div>
+                <div class="calc-field">
+                    <label for="price">Sale price if the buyer pays you over time</label>
+                    <small>Selling on terms usually gets you a higher price than cash.</small>
+                    <div class="money"><input id="price" type="text" inputmode="numeric" value="145,000"></div>
+                </div>
+                <div class="calc-field">
+                    <label for="down">Money paid to you at closing (down payment)</label>
+                    <div class="money"><input id="down" type="text" inputmode="numeric" value="10,000"></div>
+                </div>
+                <div class="calc-field">
+                    <label for="rate">Interest rate the buyer pays you (% per year)</label>
+                    <input id="rate" type="text" inputmode="decimal" value="6">
+                </div>
+                <div class="calc-field">
+                    <label for="years">Number of years the buyer pays you</label>
+                    <input id="years" type="text" inputmode="numeric" value="20">
+                </div>
+            </form>
+
+            <div class="calc-card" aria-live="polite">
+                <h2>What you'd get</h2>
+                <div class="compare">
+                    <div class="opt cash">
+                        <h3>Cash sale</h3>
+                        <div class="big" id="outCash">$0</div>
+                        <div class="sub">one time, at closing</div>
+                    </div>
+                    <div class="opt terms">
+                        <h3>Paid over time</h3>
+                        <div class="big" id="outMonthly">$0</div>
+                        <div class="sub">every month for <span id="outYears">0</span> years</div>
+                    </div>
+                </div>
+                <div class="rows">
+                    <div><span>Paid to you at closing</span><strong id="rDown">$0</strong></div>
+                    <div><span>Monthly checks added up</span><strong id="rPayments">$0</strong></div>
+                    <div><span>Of that, interest you earn</span><strong id="rInterest">$0</strong></div>
+                    <div><span>Total you collect over time</span><strong id="rTotal">$0</strong></div>
+                    <div><span>Compared with the cash offer</span><strong id="rDiff">$0</strong></div>
+                </div>
+                <div class="verdict" id="verdict"></div>
+                <p class="fine">This is a simple example to help you compare, not an offer or tax advice. It assumes equal monthly payments that fully pay off the balance, with no early payoff, missed payments, taxes or closing costs. A real deal is closed by a title company, and your payments are secured by a lien on the house. We encourage you to have your own attorney and CPA look it over.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" style="padding-top:0">
+    <div class="container prose">
+        <h2 class="section-title">How selling on terms works, in plain words</h2>
+        <h3>You become the bank</h3>
+        <p>Instead of the buyer getting a loan from a bank, you let them pay you directly. You get money at closing, then a check every month, and the buyer pays you interest on the part they still owe, just like a mortgage.</p>
+        <h3>Why sellers like it</h3>
+        <ul>
+            <li>Steady monthly income, often for retirement.</li>
+            <li>A higher total price than a quick cash sale.</li>
+            <li>Taxes on the gain may be spread out over the years instead of all at once (ask your CPA).</li>
+        </ul>
+        <h3>What protects you</h3>
+        <p>The deal is closed at a title company. The buyer signs a promissory note and a lien is recorded on the house, so if the payments stop, you have the right to take the house back, the same protection a bank has.</p>
+        <h3>When cash is the better choice</h3>
+        <p>If you need all your money now, or you still owe a lot on the house, a cash sale is usually simpler. We're happy to show you both offers side by side so you can pick.</p>
+        <p><a href="/#heroForm" class="btn-primary" style="margin-top:12px">Get both offers for your house &rarr;</a></p>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="/" class="logo" style="text-decoration:none;">
+                    <img src="/images/logo.png" alt="365 Property Buyers" class="logo-img">
+                </a>
+                <p>We buy houses for cash in South Texas and Arkansas. Veteran owned and operated. Get a fair, no-obligation cash offer today.</p>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <a href="/">Home</a>
+                <a href="/about.html">About Us</a>
+                <a href="/company.html">Our Company</a>
+                <a href="/reviews.html">Reviews</a>
+            </div>
+            <div>
+                <h4>Contact</h4>
+                <a href="tel:5013651499">📞 (501) 365-1499</a>
+                <a href="sms:5013651499">💬 Text (501) 365-1499</a>
+                <a href="mailto:joey@365propertybuyers.com">✉️ Email Us</a>
+            </div>
+            <div>
+                <h4>We Buy Houses In</h4><a href="/texas/sell-house-fast-san-antonio-tx.html">San Antonio, TX</a><a href="/texas/sell-house-fast-wilson-county-tx.html">Wilson County, TX</a><a href="/texas/sell-house-fast-karnes-county-tx.html">Karnes County, TX</a><a href="/texas/seller-financing-texas.html">Seller Financing, TX</a><a href="/seller-financing-calculator.html">Seller Finance Calculator</a><a href="/texas/">All of South Texas</a><a href="/sell-my-house-fast-arkansas.html">Arkansas</a></div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; 2026 365 Property Buyers. All rights reserved.</span>
+            <span>Veteran Owned &amp; Operated 🇺🇸</span>
+        </div>
+    </div>
+<p style="text-align:center;padding:12px;font-size:0.85rem"><a href="/privacy.html">Privacy</a></p>
+</footer>
+<script>
+document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('navLinks').classList.toggle('show');
+});
+(function () {
+    'use strict';
+    var ids = ['cash', 'price', 'down', 'rate', 'years'];
+    var el = {};
+    ids.forEach(function (id) { el[id] = document.getElementById(id); });
+    function num(v) { var n = parseFloat(String(v).replace(/[^0-9.]/g, '')); return isFinite(n) ? n : 0; }
+    function money(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+    function set(id, text) { document.getElementById(id).textContent = text; }
+    function calc() {
+        var cash = num(el.cash.value), price = num(el.price.value), down = Math.min(num(el.down.value), price);
+        var rate = num(el.rate.value) / 100 / 12, years = Math.max(0, Math.round(num(el.years.value)));
+        var n = years * 12, owed = price - down, monthly = 0;
+        if (n > 0 && owed > 0) monthly = rate > 0 ? owed * rate / (1 - Math.pow(1 + rate, -n)) : owed / n;
+        var payments = monthly * n, interest = Math.max(0, payments - owed), total = down + payments, diff = total - cash;
+        set('outCash', money(cash));
+        set('outMonthly', money(monthly));
+        set('outYears', years);
+        set('rDown', money(down));
+        set('rPayments', money(payments));
+        set('rInterest', money(interest));
+        set('rTotal', money(total));
+        set('rDiff', (diff >= 0 ? '+' : '-') + money(Math.abs(diff)));
+        var v = document.getElementById('verdict');
+        if (n === 0 || owed <= 0) {
+            v.textContent = 'Enter a sale price above the down payment and a number of years to see the monthly check.';
+        } else if (diff > 0) {
+            v.textContent = 'Taking payments, you would collect about ' + money(diff) + ' more than the cash offer, including ' + money(interest) + ' in interest, as a check of about ' + money(monthly) + ' a month for ' + years + ' years. The trade-off: you wait for your money instead of getting it all now.';
+        } else {
+            v.textContent = 'With these numbers, the cash offer puts more in your pocket. Try a higher price, a higher rate, or more years to compare.';
+        }
+    }
+    ids.forEach(function (id) { el[id].addEventListener('input', calc); });
+    calc();
+}());
+</script>
+<script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6b243f01fa91ab8843e8965e"></script>
+</body>
+</html>
