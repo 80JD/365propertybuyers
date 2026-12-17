@@ -236,3 +236,8 @@ a{color:inherit}
     .page-hero h1{font-size:1.8rem}
     .reviews-grid{grid-template-columns:1fr}
 }
+
+/* GoHighLevel form embed */
+.ghl-form-wrap{width:100%}
+.ghl-form{display:block;width:100%;height:1350px;border:none;border-radius:6px;background:transparent}
+.ghl-form-wrap .form-note a{color:inherit;font-weight:700}

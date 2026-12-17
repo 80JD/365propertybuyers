@@ -60,67 +60,15 @@
     track('phone_click', {contact_method: 'phone', link_location: area});
   });
 
-  if (!window.fetch || !window.FormData) return; // Preserve native form behavior on older browsers.
-  Array.prototype.forEach.call(document.querySelectorAll('form'), function (form, index) {
-    if (form.action !== 'https://formspree.io/f/xnjbqlkj' || form.method.toLowerCase() !== 'post') return;
-    var busy = false;
-    var completed = false;
-    var formId = 'lead_form_' + (index + 1);
-    form.addEventListener('submit', async function (event) {
-      if (event.defaultPrevented) return;
-      event.preventDefault();
-      if (busy || completed) return;
-      if (!form.reportValidity()) return;
-      var data;
-      try { data = new FormData(form); } catch (e) {
-        // A submit event is not a lead; leave analytics silent on failure.
-        return;
-      }
-      busy = true;
-      var buttons = Array.prototype.map.call(form.querySelectorAll('button[type="submit"],input[type="submit"]'), function (button) {
-        var state = {button:button, disabled:button.disabled};
-        button.disabled = true;
-        return state;
-      });
-      form.setAttribute('aria-busy', 'true');
-      var status = form.querySelector('[data-lead-status]');
-      if (!status) {
-        status = document.createElement('p');
-        status.setAttribute('data-lead-status', '');
-        status.setAttribute('role', 'status');
-        status.setAttribute('aria-live', 'polite');
-        status.style.marginTop = '12px';
-        form.appendChild(status);
-      }
-      status.textContent = 'Sending your inquiry…';
-      var response;
-      try {
-        response = await fetch(form.action, {method:'POST', body:data, headers:{Accept:'application/json'}});
-      } catch (e) {
-        status.textContent = 'We could not confirm your inquiry was received. Please check your connection or call (501) 365-1499.';
-      }
-      if (response && response.ok) {
-        completed = true;
-        status.textContent = 'Thank you—your inquiry has been received.';
-        var destination = '/thank-you.html';
-        var next = form.querySelector('input[name="_next"]');
-        try {
-          var nextUrl = new URL(next ? next.value : destination, window.location.origin);
-          if (nextUrl.origin === window.location.origin) destination = nextUrl.pathname;
-        } catch (e) { /* Use the existing thank-you page. */ }
-        track('generate_lead', {lead_type:'property_inquiry', form_id:formId, submission_method:'formspree'}, function () {
-          window.location.assign(destination);
-        });
-        return;
-      }
-      if (response) {
-        status.textContent = response.status === 429
-          ? 'Too many inquiries were sent at once. Please wait a minute and try again, or call (501) 365-1499.'
-          : 'Your inquiry was not accepted. Please check the form and try again, or call (501) 365-1499.';
-      }
-      busy = false;
-      form.removeAttribute('aria-busy');
-      buttons.forEach(function (state) { state.button.disabled = state.disabled; });
-    });
-  });
+  // The seller form is a GoHighLevel embed that sends people to /thank-you.html
+  // after a successful submission, so count the lead there (once per tab session).
+  if (window.location.pathname === '/thank-you.html') {
+    var key = 'pb_lead_tracked';
+    var seen = false;
+    try { seen = window.sessionStorage.getItem(key) === '1'; } catch (e) { /* Storage blocked. */ }
+    if (!seen) {
+      try { window.sessionStorage.setItem(key, '1'); } catch (e) { /* Storage blocked. */ }
+      track('generate_lead', {lead_type:'property_inquiry', submission_method:'ghl_form'});
+    }
+  }
 }());
