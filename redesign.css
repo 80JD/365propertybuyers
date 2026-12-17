@@ -15,3 +15,6 @@
 
 /* City landing page content */
 .city-local{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:start;gap:32px}.city-local p{margin:12px 0 0}.city-area-card{background:var(--warm);border:1px solid var(--line);border-radius:var(--radius);padding:24px}.city-area-card h3{margin-bottom:10px}.city-area-card p{margin:0 0 12px}.city-zips{font-size:14px;color:var(--muted)}@media(max-width:720px){.city-local{grid-template-columns:1fr;gap:18px}.city-area-card{padding:18px}}
+
+/* Real archival portfolio photographs */
+.purchase-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.purchase-count-2{grid-template-columns:repeat(2,minmax(0,1fr))}.purchase-count-1{grid-template-columns:minmax(0,420px)}.purchase-card{margin:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff}.purchase-card img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:center 43%;background:var(--warm)}.purchase-card figcaption{display:grid;padding:16px 18px;gap:3px}.purchase-card figcaption strong{color:var(--navy);font-size:18px}.purchase-card figcaption span{font-size:14px;color:var(--muted)}@media(max-width:720px){.purchase-grid,.purchase-count-2,.purchase-count-1{grid-template-columns:1fr;gap:12px}.purchase-card figcaption{padding:12px 14px}}
