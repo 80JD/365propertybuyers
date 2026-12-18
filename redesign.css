@@ -25,3 +25,8 @@
 
 /* Findability and brand promise */
 .hero .brand-promise{font-size:clamp(19px,2.1vw,25px);line-height:1.3;font-weight:800;color:#fff;margin:15px 0 0;letter-spacing:-.025em}.hero .brand-promise+.hero-copy{margin-top:12px}@media(max-width:760px){.hero .brand-promise{font-size:18px;margin-top:9px}.hero .brand-promise+.hero-copy{margin-top:9px}}
+
+/* local guide sections */
+.local-guide-body p,#local-guide .city-guide p,#cabot-home-base .city-guide p{margin:0 0 14px;max-width:860px}
+.local-guide-body h3,#local-guide .city-guide h3,#cabot-home-base .city-guide h3{margin:26px 0 12px}
+.local-guide-body h2{margin-bottom:16px}
